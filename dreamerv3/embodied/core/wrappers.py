@@ -25,6 +25,24 @@ class Wrapper:
       raise ValueError(name)
 
 
+class ScaleReward(Wrapper):
+  """Multiplies every reward by a constant (week-2 reward-scale stress test).
+
+  The logged episode score is in scaled units; divide by `scale` (stored in
+  config.yaml as reward_scale) to get the score in original game units.
+  """
+
+  def __init__(self, env, scale):
+    super().__init__(env)
+    self._scale = float(scale)
+
+  def step(self, action):
+    obs = self.env.step(action)
+    obs = dict(obs)
+    obs['reward'] = np.float32(obs['reward'] * self._scale)
+    return obs
+
+
 class TimeLimit(Wrapper):
 
   def __init__(self, env, duration, reset=True):

@@ -6,6 +6,7 @@ defaults:
   method: name
   task: dummy_disc
   seed: 0
+  reward_scale: 1.0
   script: train
   batch_size: 16
   batch_length: 64

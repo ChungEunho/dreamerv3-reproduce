@@ -422,6 +422,9 @@ def imag_loss(
       slowreg * value.loss(sg(slowvalue.pred())))[:, :-1]
 
   ret_normed = (ret - roffset) / rscale
+  if retnorm.impl == 'perc':
+    metrics['ret_spread'] = retnorm.hi.read() - retnorm.lo.read()  # S, before the floor
+  metrics['ret_scale'] = rscale  # max(limit, S): the divisor actually applied
   metrics['adv'] = adv.mean()
   metrics['adv_std'] = adv.std()
   metrics['adv_mag'] = jnp.abs(adv).mean()

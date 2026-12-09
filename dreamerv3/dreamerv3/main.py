@@ -247,6 +247,8 @@ def make_env(config, index, **overrides):
 
 
 def wrap_env(env, config):
+  if config.reward_scale != 1.0:
+    env = embodied.wrappers.ScaleReward(env, config.reward_scale)
   for name, space in env.act_space.items():
     if not space.discrete:
       env = embodied.wrappers.NormalizeAction(env, name)
